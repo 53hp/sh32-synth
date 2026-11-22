@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SH-32 Editor / Synth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="start" class="start-overlay"><button id="startBtn">Click to power on</button></div>
+
+  <div id="stage">
+    <div id="panel" class="panel"></div>
+  </div>
+
+  <div class="dock">
+    <div id="keyboard" class="keyboard"></div>
+    <div class="kbd-help">Play with your computer keys: <b>A W S E D F T G Y H U J K</b> &nbsp;·&nbsp; <b>Z / X</b> octave down / up &nbsp;·&nbsp; mod wheel: <input id="modwheel" type="range" min="0" max="127" value="0"></div>
+
+    <div class="toolbar">
+      <section>
+        <h3>Patch</h3>
+        <div class="row">
+          <input id="patchName" value="Init Patch" spellcheck="false">
+          <select id="library"></select>
+        </div>
+        <div class="row">
+          <button id="btnSave">Save</button>
+          <button id="btnNew">Init</button>
+          <button id="btnDelete">Delete</button>
+          <button id="btnExportJson">Export .json</button>
+          <button id="btnExportSyx">Export .syx</button>
+          <label class="file">Import .json / .syx<input id="fileImport" type="file" accept=".json,.syx" hidden></label>
+        </div>
+      </section>
+      <section>
+        <h3>SH-32 over MIDI</h3>
+        <div class="row">
+          <button id="btnMidi">Connect MIDI</button>
+          <label>Out <select id="midiOut"><option value="">—</option></select></label>
+          <label>In <select id="midiIn"><option value="">—</option></select></label>
+          <label>Dev ID <input id="devId" type="number" min="17" max="32" value="17" style="width:46px"></label>
+        </div>
+        <div class="row">
+          <button id="btnSend">Send patch to SH-32</button>
+          <button id="btnGet">Get patch from SH-32</button>
+          <button id="btnWriteSlot">Write to SH-32 slot…</button>
+          <select id="slot"></select>
+        </div>
+        <div class="row">
+          <label><input id="liveEdit" type="checkbox"> Live edit (every knob move goes to the SH-32)</label>
+          <label><input id="thru" type="checkbox"> Play SH-32 too (notes thru, ch <input id="thruCh" type="number" min="1" max="16" value="1" style="width:38px">)</label>
+        </div>
+        <div id="midiStatus" class="status">MIDI not connected.</div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
