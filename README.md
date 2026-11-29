@@ -3,6 +3,9 @@
 A browser synth laid out like the Roland SH-32 panel. It has the same oscillators, filter, envelopes, LFOs, effects and patch controls. Every patch is stored as the SH-32's own SysEx parameter values. The map comes from Roland's *SH-32 MIDI Implementation v1.00*, so a sound you make here can be sent to the real SH-32.
 
 ## Run it
+Double-click **Start SH-32.app** in this folder (or the **SH-32 Synth** shortcut on the Desktop). It starts a small local web server in the background and opens the synth in Chrome. The first time, macOS may ask if you want to open it: click Open.
+
+If the app ever won't start, run this in Terminal instead:
 ```bash
 cd "/Users/danoconnor/Documents/Claude Code/SH-32 Synth" && python3 -m http.server 5132
 ```
