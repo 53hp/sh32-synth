@@ -7,7 +7,7 @@ Double-click **Start SH-32.app** in this folder (or the **SH-32 Synth** shortcut
 
 If the app ever won't start, run this in Terminal instead:
 ```bash
-cd "/Users/danoconnor/Documents/Claude Code/SH-32 Synth" && python3 -m http.server 5132
+cd "path/to/sh32-synth" && python3 -m http.server 5132
 ```
 Open http://localhost:5132 in **Chrome or Edge**, since Safari has no Web MIDI.
 
